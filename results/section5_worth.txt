@@ -56,3 +56,16 @@
   question length: question line 0.161, whole prompt 0.150
   word-count regressions 0.265 to 0.329; embedding regressions, all modes 0.293 to 0.544; face-to-face only 0.410 to 0.533
   forecasts (mean of three calls): Sonnet 5.5 0.813, Opus 5.5 0.887; pilots: see table3_intervals_and_pilots.py (k=50 0.749, k=200 0.916); ceiling above
+
+=== Intervals for the screen, 374 face-to-face questions, 10% or more (2,000 block resamples, pilot redrawn in each; seed 0) ===
+  pilot of 50                              +0.512 [+0.325, +0.690]
+  random                                   +0.108 [+0.064, +0.155]
+  Opus 5.5                                 +0.461 [+0.235, +0.660]
+  Opus 5.5 minus pilot of 50               -0.051 [-0.300, +0.175]
+  Opus 5.5 over random                     +4.385 [+2.502, +6.870]
+  Sonnet 5.5                               +0.505 [+0.346, +0.650]
+  Sonnet 5.5 minus pilot of 50             -0.007 [-0.207, +0.204]
+  Sonnet 5.5 over random                   +4.886 [+3.084, +7.988]
+  Gemini Flash, thinking                   +0.507 [+0.333, +0.667]
+  Gemini Flash, thinking minus pilot of 50 -0.005 [-0.225, +0.211]
+  Gemini Flash, thinking over random       +4.895 [+3.060, +8.007]

@@ -52,3 +52,20 @@ wc = [spearman(R[c], y) for c in ("words_ridge250", "words_ridge3000", "words_fo
 sm = [spearman(R[c], y) for c in ("emb_samemode_ridge", "emb_samemode_svr", "emb_samemode_kridge", "emb_samemode_knn", "emb_samemode_avg3")]
 print(f"  word-count regressions {min(wc):.3f} to {max(wc):.3f}; embedding regressions, all modes {min(em):.3f} to {max(em):.3f}; face-to-face only {min(sm):.3f} to {max(sm):.3f}")
 print(f"  forecasts (mean of three calls): Sonnet 5.5 {spearman(F.sonnet, y):.3f}, Opus 5.5 {spearman(F.opus, y):.3f}; pilots: see table3_intervals_and_pilots.py (k=50 0.749, k=200 0.916); ceiling above")
+
+# Intervals for the screen (section 5.4, Appendix D.6; added after the scores were seen). Each of 2,000 replicates resamples
+# whole question blocks and draws a new sampled pilot of 50 answers per question, as for forecast minus pilot in
+# table3_intervals_and_pilots.py; each method flags as many questions as the resample has at 10% or more. Own generator
+# (seed 0), so the lines above are unchanged.
+print("\n=== Intervals for the screen, 374 face-to-face questions, 10% or more (2,000 block resamples, pilot redrawn in each; seed 0) ===")
+def caught_r(score, y, T_, rg):
+    bad = y >= T_; k = int(bad.sum()); order = np.lexsort((rg.random(len(y)), -np.asarray(score, float))); flag = np.zeros(len(y), bool); flag[order[:k]] = True
+    return (flag & bad).sum() / k, k
+y = F.real_dk_pct.to_numpy(float); g = F.block.to_numpy(); ug = np.unique(g); ixs = {u: np.where(g == u)[0] for u in ug}; rg = np.random.default_rng(0); acc = {}
+for _ in range(2000):
+    ix = np.concatenate([ixs[u] for u in rg.choice(ug, len(ug))]); yr = y[ix]; p50 = rg.binomial(50, y / 100)[ix] / 50 * 100
+    cp, k = caught_r(p50, yr, 10, rg); acc.setdefault("pilot of 50", []).append(cp); acc.setdefault("random", []).append(k / len(yr))
+    for nm, c in (("Opus 5.5", "opus"), ("Sonnet 5.5", "sonnet"), ("Gemini Flash, thinking", "flash_think")):
+        cf, _ = caught_r(F[c].to_numpy(float)[ix], yr, 10, rg); acc.setdefault(nm, []).append(cf)
+        acc.setdefault(nm + " minus pilot of 50", []).append(cf - cp); acc.setdefault(nm + " over random", []).append(cf / (k / len(yr)))
+for kx, v in acc.items(): print(f"  {kx:40s} {np.mean(v):+.3f} [{np.percentile(v, 2.5):+.3f}, {np.percentile(v, 97.5):+.3f}]")

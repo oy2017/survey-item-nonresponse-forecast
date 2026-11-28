@@ -25,8 +25,7 @@ N = F[F.new_question == 1].reset_index(drop=True); O = F[F.new_question != 1].re
 for lab, cols in (("word counts", WORDS), ("embeddings, all modes", EMB), ("embeddings, face-to-face surveys only", SAME)):
     for sname, s in (("374", F), ("100 new", N), ("274 repeated", O)):
         print(f"  {lab:38s} {sname:12s} " + " | ".join(f"{c} {fmt_ci(spearman(s[c], s.real_dk_pct), interval(s[c], s.real_dk_pct, s.block))}" for c in cols))
-# Further variants from the earlier fitting script (exploration/collab/agy/15_turn28_recompute_embed_and_web_audit.py in the
-# working repository), refitted from the saved embeddings and stored as emb_more_* columns. emb_more_samemode_avg3z is the
+# Further variants, refitted from the saved embeddings and stored as emb_more_* columns. emb_more_samemode_avg3z is the
 # equal-weight average of three face-to-face-only fits, each z-scored on its training predictions: the paper's 0.55 and 0.79.
 MORE = [c for c in R.columns if c.startswith("emb_more_")]
 for sname, s in (("374", F), ("100 new", N)):

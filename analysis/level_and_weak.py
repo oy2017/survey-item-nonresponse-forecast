@@ -263,3 +263,31 @@ print(f"  EB face-to-face question length: question text {sp(E.qlen_text, ye):.3
 t1 = E[E.block == "STD105:QA1"].copy(); t1["opus"] = col("eb_face_to_face", "opus")[t1.index]
 print(t1[["qtext", "real_dk_pct", "opus"]].round(1).to_string()); print(f"  Table 1 Spearman {sp(t1.opus, t1.real_dk_pct):.3f}")
 for m in ("opus", "sonnet", "haiku"): print(f"  EB face-to-face mean forecast {m} {col('eb_face_to_face', m).mean():.2f}% (real {ye.mean():.2f}%)")
+
+# Intervals for the level fixes of section 7 (Appendix D.8; added after the scores were seen). Each of 2,000 replicates
+# resamples whole question blocks; for the pilots it also draws a new sampled pilot of 15 answers per question (one factor
+# from all questions of the resample) and a new pilot of 50. The earlier-surveys factors stay fixed, as a designer has them.
+print("\n=== I. Intervals for the level fixes (2,000 block resamples, seed 0; section 7, Appendix D.8) ===")
+def bix(g, rg):
+    g = np.asarray(g); ug = np.unique(g); ix = {u: np.where(g == u)[0] for u in ug}; return np.concatenate([ix[u] for u in rg.choice(ug, len(ug))])
+def ci_line(kx, v): return f"  {kx:44s} {np.mean(v):+.3f} [{np.percentile(v, 2.5):+.3f}, {np.percentile(v, 97.5):+.3f}]"
+LM = (("Opus 5.5", "opus"), ("Sonnet 5.5", "sonnet"), ("Gemini Flash", "flash_think"))
+print("  -- sampled pilot of 15 answers per question, 374 questions --")
+gE = E.block.to_numpy(); rg = np.random.default_rng(0); acc = {}
+for _ in range(2000):
+    ix = bix(gE, rg); yr = yv[ix]; c15 = rg.binomial(15, yv / 100).astype(float)[ix]; p50 = rg.binomial(50, yv / 100)[ix] / 50 * 100
+    e50 = np.abs(p50 - yr).mean(); acc.setdefault("pilot of 50 alone", []).append(e50)
+    for nm, c in LM:
+        x = col("eb_face_to_face", c).to_numpy(float)[ix]; xc = x * max(c15.sum(), 1.0) / (15 * x / 100).sum(); er = np.abs(xc - yr).mean(); e0 = np.abs(x - yr).mean()
+        acc.setdefault(nm + " as is", []).append(e0); acc.setdefault(nm + " rescaled", []).append(er)
+        acc.setdefault(nm + " rescaled minus as is", []).append(er - e0); acc.setdefault(nm + " rescaled over as is", []).append(er / e0)
+        acc.setdefault(nm + " rescaled minus pilot of 50 alone", []).append(er - e50)
+for kx, v in acc.items(): print(ci_line(kx, v))
+print(f"  -- factor from the earlier surveys, the {int(hasE.sum())} questions of part C --")
+EA = {nm: (FIRST[c].to_numpy(float)[hasE], earlier(c)[0][hasE]) for nm, c in (("Opus 5.5", "opus"), ("Sonnet 5.5", "sonnet"), ("Gemini Flash", "gemini_flash_thinking"))}
+yH = yF[hasE]; gH = FIRST.block.to_numpy()[hasE]; rg = np.random.default_rng(0); acc = {}
+for _ in range(2000):
+    ix = bix(gH, rg)
+    for nm, (x0, x1) in EA.items():
+        e0 = np.abs(x0[ix] - yH[ix]).mean(); e1 = np.abs(x1[ix] - yH[ix]).mean(); acc.setdefault(nm + " minus as is", []).append(e1 - e0); acc.setdefault(nm + " over as is", []).append(e1 / e0)
+for kx, v in acc.items(): print(ci_line(kx, v))

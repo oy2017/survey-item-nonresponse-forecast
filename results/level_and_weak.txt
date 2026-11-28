@@ -187,3 +187,29 @@ eb:STD105:p27  How would you judge the current situation in each of the followin
   EB face-to-face mean forecast opus 7.64% (real 5.01%)
   EB face-to-face mean forecast sonnet 7.00% (real 5.01%)
   EB face-to-face mean forecast haiku 6.28% (real 5.01%)
+
+=== I. Intervals for the level fixes (2,000 block resamples, seed 0; section 7, Appendix D.8) ===
+  -- sampled pilot of 15 answers per question, 374 questions --
+  pilot of 50 alone                            +2.245 [+1.938, +2.574]
+  Opus 5.5 as is                               +2.823 [+2.381, +3.328]
+  Opus 5.5 rescaled                            +1.382 [+1.131, +1.689]
+  Opus 5.5 rescaled minus as is                -1.441 [-1.910, -0.974]
+  Opus 5.5 rescaled over as is                 +0.492 [+0.401, +0.617]
+  Opus 5.5 rescaled minus pilot of 50 alone    -0.863 [-1.193, -0.490]
+  Sonnet 5.5 as is                             +2.448 [+2.167, +2.752]
+  Sonnet 5.5 rescaled                          +1.607 [+1.370, +1.882]
+  Sonnet 5.5 rescaled minus as is              -0.841 [-1.223, -0.445]
+  Sonnet 5.5 rescaled over as is               +0.659 [+0.538, +0.801]
+  Sonnet 5.5 rescaled minus pilot of 50 alone  -0.639 [-0.975, -0.264]
+  Gemini Flash as is                           +1.997 [+1.696, +2.368]
+  Gemini Flash rescaled                        +1.526 [+1.255, +1.846]
+  Gemini Flash rescaled minus as is            -0.470 [-0.787, -0.154]
+  Gemini Flash rescaled over as is             +0.767 [+0.639, +0.920]
+  Gemini Flash rescaled minus pilot of 50 alone -0.719 [-1.061, -0.328]
+  -- factor from the earlier surveys, the 247 questions of part C --
+  Opus 5.5 minus as is                         -1.294 [-2.089, -0.522]
+  Opus 5.5 over as is                          +0.575 [+0.391, +0.804]
+  Sonnet 5.5 minus as is                       -0.428 [-1.069, +0.203]
+  Sonnet 5.5 over as is                        +0.830 [+0.598, +1.092]
+  Gemini Flash minus as is                     -0.427 [-1.035, +0.127]
+  Gemini Flash over as is                      +0.802 [+0.572, +1.068]
