@@ -1,0 +1,79 @@
+=== A. The 270 questions with a GESIS file ===
+  questions 270 (new 73) in 9 surveys {'STD105': 118, 'STD104': 30, 'SP569': 27, 'SP572': 25, 'SP573': 21, 'SP571': 19, 'SP570': 15, 'SP567': 13, 'EB049EP': 2}
+  interviews per file for about 15 answers per question: ZA9129 16, ZA9130 15, ZA9131 15, ZA9143 15, ZA9144 15
+  interviews per file for about 50 answers per question: ZA9129 52, ZA9130 50, ZA9131 50, ZA9143 50, ZA9144 50
+  interviews per file for about 200 answers per question: ZA9129 208, ZA9130 200, ZA9131 200, ZA9143 200, ZA9144 202
+  file percentage (unweighted, everyone) against the published one: Spearman 0.985, mean 5.25% against 4.98%
+  270: Opus 5.5 against published 0.880, against the file 0.888 | Sonnet 5.5 against published 0.812, against the file 0.826 | Gemini Flash against published 0.826, against the file 0.843
+  new: Opus 5.5 against published 0.888, against the file 0.869 | Sonnet 5.5 against published 0.868, against the file 0.838 | Gemini Flash against published 0.887, against the file 0.878
+
+=== B. Order: pilot alone, mean Spearman over 2,000 draws ===
+  real pilot, about 15 answers per question (mean 15.0): 270 0.547 (middle 95% 0.37 to 0.69) | new 0.580 | forecasts against the same people: Opus 5.5 0.888, Sonnet 5.5 0.826, Gemini Flash 0.843
+  real pilot, about 50 answers per question (mean 49.8): 270 0.776 (middle 95% 0.68 to 0.85) | new 0.801 | forecasts against the same people: Opus 5.5 0.888, Sonnet 5.5 0.826, Gemini Flash 0.843
+  real pilot, about 200 answers per question (mean 200.1): 270 0.927 (middle 95% 0.90 to 0.95) | new 0.933 | forecasts against the same people: Opus 5.5 0.888, Sonnet 5.5 0.826, Gemini Flash 0.843
+  sampled pilot, 15 answers per question: at the published percentage 270 0.525, new 0.545 | at the file's own percentage 270 0.539
+  sampled pilot, 50 answers per question: at the published percentage 270 0.757, new 0.771 | at the file's own percentage 270 0.770
+  sampled pilot, 200 answers per question: at the published percentage 270 0.918, new 0.922 | at the file's own percentage 270 0.924
+
+=== C. Forecast minus real pilot: each of 2,000 replicates draws a pilot and resamples whole blocks (seed 1) ===
+  k=50 270: pilot 0.770 | Opus 5.5 0.885, minus pilot +0.1146 [+0.0093, +0.2566] | Sonnet 5.5 0.823, minus pilot +0.0533 [-0.0596, +0.2030] | Gemini Flash 0.840, minus pilot +0.0697 [-0.0449, +0.2167]
+  k=50 new: pilot 0.787 | Opus 5.5 0.855, minus pilot +0.0675 [-0.1199, +0.3154] | Sonnet 5.5 0.820, minus pilot +0.0330 [-0.1526, +0.2775] | Gemini Flash 0.861, minus pilot +0.0740 [-0.0809, +0.3200]
+  k=200 270: pilot 0.924 | Opus 5.5 0.885, minus pilot -0.0393 [-0.0989, +0.0157] | Sonnet 5.5 0.823, minus pilot -0.1013 [-0.1689, -0.0358] | Gemini Flash 0.840, minus pilot -0.0844 [-0.1503, -0.0216]
+  k=200 new: pilot 0.921 | Opus 5.5 0.851, minus pilot -0.0699 [-0.2234, +0.0450] | Sonnet 5.5 0.819, minus pilot -0.1023 [-0.2540, +0.0071] | Gemini Flash 0.861, minus pilot -0.0600 [-0.1765, +0.0380]
+
+=== D. Screen: flag as many questions as have 10% or more among the people not in the pilot (2,000 draws, seed 13) ===
+  questions at 10% or more: mean 28.0 | pilot of 50 56.09% | random 10.37% | Opus 5.5 57.54% | Sonnet 5.5 59.34% | Gemini Flash 56.84%
+
+=== E. Level: error in points against the people not in the pilot (2,000 draws, seed 7) ===
+  pilot of 15 alone                          4.21 (middle 95% 3.48 to 5.46)
+  pilot of 50 alone                          2.32 (middle 95% 1.95 to 2.96)
+  Opus 5.5 as is                             2.53 (middle 95% 2.53 to 2.53)
+  Opus 5.5 rescaled                          1.73 (middle 95% 1.40 to 2.87)
+  Opus 5.5 rescaled per survey               2.45 (middle 95% 1.52 to 4.03)
+  Opus 5.5 rescaled minus pilot of 50 alone  -0.59 (middle 95% -1.39 to 0.67)
+  Sonnet 5.5 as is                           2.41 (middle 95% 2.41 to 2.41)
+  Sonnet 5.5 rescaled                        1.96 (middle 95% 1.67 to 3.02)
+  Sonnet 5.5 rescaled per survey             2.59 (middle 95% 1.71 to 4.13)
+  Sonnet 5.5 rescaled minus pilot of 50 alone -0.36 (middle 95% -1.14 to 0.84)
+  Gemini Flash as is                         1.96 (middle 95% 1.96 to 1.96)
+  Gemini Flash rescaled                      1.90 (middle 95% 1.57 to 3.02)
+  Gemini Flash rescaled per survey           2.54 (middle 95% 1.64 to 4.12)
+  Gemini Flash rescaled minus pilot of 50 alone -0.42 (middle 95% -1.22 to 0.79)
+  -- sampled pilots on the same 270 questions, against the published percentage (seed 3) --
+  pilot of 50 alone                          2.23 (middle 95% 2.03 to 2.46)
+  Opus 5.5 as is                             2.72 (middle 95% 2.72 to 2.72)
+  Opus 5.5 rescaled                          1.43 (middle 95% 1.41 to 1.55)
+  Sonnet 5.5 as is                           2.54 (middle 95% 2.54 to 2.54)
+  Sonnet 5.5 rescaled                        1.62 (middle 95% 1.59 to 1.76)
+  Gemini Flash as is                         2.07 (middle 95% 2.07 to 2.07)
+  Gemini Flash rescaled                      1.63 (middle 95% 1.58 to 1.78)
+
+=== F. Weighted check: pilot and the people not in it weighted with the EU27 weight ===
+  real pilot, about 50 answers per question, weighted: order 0.665
+  real pilot, about 200 answers per question, weighted: order 0.832
+  pilot of 15 alone                          5.59 (middle 95% 3.90 to 8.92)
+  pilot of 50 alone                          3.58 (middle 95% 2.80 to 4.88)
+  Opus 5.5 as is                             2.70 (middle 95% 2.70 to 2.71)
+  Opus 5.5 rescaled                          1.73 (middle 95% 1.39 to 3.01)
+  Opus 5.5 rescaled per survey               2.44 (middle 95% 1.49 to 4.12)
+  Opus 5.5 rescaled minus pilot of 50 alone  -1.85 (middle 95% -3.26 to -0.33)
+  Sonnet 5.5 as is                           2.54 (middle 95% 2.54 to 2.54)
+  Sonnet 5.5 rescaled                        1.94 (middle 95% 1.61 to 3.13)
+  Sonnet 5.5 rescaled per survey             2.57 (middle 95% 1.67 to 4.20)
+  Sonnet 5.5 rescaled minus pilot of 50 alone -1.64 (middle 95% -3.02 to -0.18)
+  Gemini Flash as is                         2.07 (middle 95% 2.06 to 2.07)
+  Gemini Flash rescaled                      1.92 (middle 95% 1.57 to 3.18)
+  Gemini Flash rescaled per survey           2.53 (middle 95% 1.61 to 4.17)
+  Gemini Flash rescaled minus pilot of 50 alone -1.66 (middle 95% -3.06 to -0.13)
+
+=== G. Level by pilot size: one pooled factor from a real pilot of about k answers per question (2,000 draws, seed 7 for each k) ===
+  k= 15: pilot alone 4.2221 | Opus 5.5 2.530 -> 1.739 (middle 95% 1.40 to 2.95; worse than as is in 6.0%) | Sonnet 5.5 2.410 -> 1.970 (middle 95% 1.67 to 3.09; worse than as is in 11.2%) | Gemini Flash 1.956 -> 1.904 (middle 95% 1.57 to 3.10; worse than as is in 30.2%)
+         rescaled minus the same pilot alone: Opus 5.5 -2.48 (middle 95% -3.38 to -1.49; rescaled lower in 100.0%) | Sonnet 5.5 -2.25 (middle 95% -3.14 to -1.36; rescaled lower in 100.0%) | Gemini Flash -2.32 (middle 95% -3.17 to -1.44; rescaled lower in 100.0%)
+  k= 25: pilot alone 3.2657 | Opus 5.5 2.530 -> 1.620 (middle 95% 1.40 to 2.44; worse than as is in 1.7%) | Sonnet 5.5 2.410 -> 1.862 (middle 95% 1.67 to 2.61; worse than as is in 5.3%) | Gemini Flash 1.956 -> 1.797 (middle 95% 1.57 to 2.61; worse than as is in 19.5%)
+         rescaled minus the same pilot alone: Opus 5.5 -1.65 (middle 95% -2.34 to -1.07; rescaled lower in 100.0%) | Sonnet 5.5 -1.40 (middle 95% -2.09 to -0.87; rescaled lower in 100.0%) | Gemini Flash -1.47 (middle 95% -2.13 to -0.94; rescaled lower in 100.0%)
+  k= 50: pilot alone 2.3284 | Opus 5.5 2.530 -> 1.524 (middle 95% 1.40 to 2.03; worse than as is in 0.1%) | Sonnet 5.5 2.410 -> 1.776 (middle 95% 1.67 to 2.24; worse than as is in 0.9%) | Gemini Flash 1.956 -> 1.710 (middle 95% 1.57 to 2.23; worse than as is in 9.7%)
+         rescaled minus the same pilot alone: Opus 5.5 -0.80 (middle 95% -1.27 to -0.45; rescaled lower in 100.0%) | Sonnet 5.5 -0.55 (middle 95% -1.01 to -0.21; rescaled lower in 100.0%) | Gemini Flash -0.62 (middle 95% -1.07 to -0.27; rescaled lower in 100.0%)
+  k=100: pilot alone 1.6410 | Opus 5.5 2.530 -> 1.470 (middle 95% 1.40 to 1.75; worse than as is in 0.0%) | Sonnet 5.5 2.410 -> 1.726 (middle 95% 1.67 to 1.97; worse than as is in 0.1%) | Gemini Flash 1.956 -> 1.659 (middle 95% 1.57 to 1.97; worse than as is in 3.0%)
+         rescaled minus the same pilot alone: Opus 5.5 -0.17 (middle 95% -0.51 to +0.05; rescaled lower in 91.7%) | Sonnet 5.5 +0.09 (middle 95% -0.26 to +0.31; rescaled lower in 23.5%) | Gemini Flash +0.02 (middle 95% -0.32 to +0.26; rescaled lower in 40.7%)
+  k=200: pilot alone 1.1651 | Opus 5.5 2.530 -> 1.440 (middle 95% 1.40 to 1.60; worse than as is in 0.0%) | Sonnet 5.5 2.410 -> 1.700 (middle 95% 1.67 to 1.83; worse than as is in 0.0%) | Gemini Flash 1.956 -> 1.632 (middle 95% 1.57 to 1.83; worse than as is in 0.4%)
+         rescaled minus the same pilot alone: Opus 5.5 +0.28 (middle 95% +0.05 to +0.44; rescaled lower in 1.0%) | Sonnet 5.5 +0.54 (middle 95% +0.31 to +0.70; rescaled lower in 0.0%) | Gemini Flash +0.47 (middle 95% +0.23 to +0.65; rescaled lower in 0.0%)

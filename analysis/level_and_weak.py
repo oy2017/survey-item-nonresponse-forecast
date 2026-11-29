@@ -1,4 +1,4 @@
-"""Reproduces paper section 7 with Appendix D.8 (Table D12), section 8 (Table 6) with Appendix C, and the
+"""Reproduces paper section 7 with Appendix D.8 (Table D13), section 8 (Table 6) with Appendix C, and the
 numbers in the Abstract, Introduction (Table 1) and Conclusion that come from these or from Table 3.
 Reads data/questions.csv, data/forecasts_main.csv, data/forecasts_web_matched_prompt.csv, data/eb_surveys.csv and, for the real-interview pilots, raw/GSS2024.dta
 (via raw_file).
@@ -55,7 +55,7 @@ for m, d, lab in (("opus", 0, "Opus 5.5 first call"), ("opus", "mean", "Opus 5.5
     print(f"  {'':22s} re-run with the corrected prompt: 47 mean {xr[issp].mean():.2f}% err {mae(xr[issp], yi[issp]):.2f} Spearman {sp3(xr[issp], yi[issp])} | 55 mean {xr.mean():.2f}% err {mae(xr, yi):.2f} Spearman {sp3(xr, yi)}")
     print(f"  {'':22s} 55: as run mean {xi.mean():.2f}% err {mae(xi, yi):.2f} Spearman {sp3(xi, yi)} | corrected mean {xc.mean():.2f}% err {mae(xc, yi):.2f} Spearman {sp3(xc, yi)} | core 8 mean {xi[core].mean():.2f}% err {mae(xi[core], yi[core]):.2f}")
 
-print("\n=== C. Level from other surveys of the programme (Table D12, section 7) ===")
+print("\n=== C. Level from other surveys of the programme (Table D13, section 7) ===")
 y22 = y("gss2022"); print(f"  real mean 2022 {y22.mean():.2f}% | 2024 {yi.mean():.2f}% | always guessing the 2022 mean on 2024: {mae(np.full(len(yi), y22.mean()), yi):.2f}")
 for m, d in (("opus", "mean"), ("sonnet", "mean"), ("flash", "mean")):
     k = y22.mean() / col("gss2022", m).mean()

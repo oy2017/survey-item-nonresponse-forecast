@@ -29,7 +29,7 @@
                          re-run with the corrected prompt: 47 mean 3.97% err 2.41 Spearman 0.797 | 55 mean 3.66% err 2.39 Spearman 0.783
                          55: as run mean 1.96% err 3.72 Spearman 0.851 | corrected mean 3.39% err 2.58 Spearman 0.771 | core 8 mean 1.83% err 2.24
 
-=== C. Level from other surveys of the programme (Table D12, section 7) ===
+=== C. Level from other surveys of the programme (Table D13, section 7) ===
   real mean 2022 3.50% | 2024 5.66% | always guessing the 2022 mean on 2024: 3.44
   opus    as run    as is 2.95 | factor from 2022 1.14 -> 2.69 | own 2024 mean 2.27
   opus    re-run    as is 2.16 | factor from 2022 1.14 -> 2.19 | own 2024 mean 2.15

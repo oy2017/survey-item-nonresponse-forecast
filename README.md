@@ -66,8 +66,9 @@ python3.15 -m venv .venv          # tested with Python 3.15.0
 .venv/bin/python check_numbers.py
 ```
 
-Four analysis scripts also need the respondent-level files described below: `table3_intervals_and_pilots.py` and
-`level_and_weak.py` draw pilots from real interviews, `section5_memorization.py` reads variable names and interview
+Five analysis scripts also need the respondent-level files described below: `table3_intervals_and_pilots.py`,
+`level_and_weak.py` and `real_pilots_eurobarometer.py` draw pilots from real interviews (the last reads what
+`build/gesis_eurobarometer.py` writes to `raw/derived/`; run that build script first), `section5_memorization.py` reads variable names and interview
 dates from the General Social Survey files, and `ways_of_asking.py` reads the profiles that
 `build/ways_of_asking_profiles.py` writes to `raw/derived/` (run that build script first). In `build/`,
 `real_shares.py` and `ways_of_asking_profiles.py` need the same files; `eurobarometer.py` needs the annex PDFs. The other seven analysis scripts run from `data/` alone.
@@ -79,6 +80,7 @@ dates from the General Social Survey files, and `ways_of_asking.py` reads the pr
 | World Values Survey, wave 7 | respondent-level data file, version 6.0 (`WVS_Cross-National_Wave_7_csv_v6_0.csv`) | worldvaluessurvey.org (free registration) | question-level percentages only; the data file may not be redistributed |
 | General Social Survey 2022, 2024 | NORC data files (2022 Release 4; 2024 Release 3a), Stata format | gss.norc.org | question-level percentages only |
 | Eurobarometer, 22 surveys | published data annexes (PDF), October 2025 to October 2026 | europa.eu/eurobarometer; see `build/eurobarometer_sources.csv` | question-level percentages and wording, with credit to the European Commission and the European Parliament |
+| Eurobarometer, 9 face-to-face surveys | GESIS respondent-level files ZA9129, ZA9130, ZA9131, ZA9143, ZA9144 (version 1.0.0, Stata format) | search.gesis.org (free registration; GESIS terms of use) | the question-to-variable map (`data/eb_gesis_variables.csv`) and results printed by the scripts; the files may not be passed on |
 
 Credits and conditions:
 
@@ -94,10 +96,17 @@ Credits and conditions:
   2025-2026, reused under the Commission's reuse policy (Decision 2011/833/EU; CC BY 4.0). Surveys of the European
   Parliament (EB049EP, EB050EP, FL015EP): © European Union, 2025-2026 – Source: European Parliament.
 
+- **GESIS Eurobarometer files** (real-interview pilots, sections 5.4 and 7 and Appendices D.2, D.3, D.6, D.8 and D.9 of the paper). European Commission, Brussels; European
+  Parliament (2025-2026). Eurobarometer 103.4 (ZA9129, doi:10.4232/1.14785), 104.1 (ZA9130, doi:10.4232/1.14793),
+  104.2 (ZA9131, doi:10.4232/1.14821), 105.1 (ZA9143, doi:10.4232/1.14834) and 105.2 (ZA9144, doi:10.4232/1.14813),
+  data file version 1.0.0 (pre-release). GESIS, Cologne. Used under the GESIS terms of use; nothing at the level of
+  individual respondents is in this repository.
+
 ## Respondent-level data
 
 Put the downloaded files in `raw/` (git-ignored) under these names: `WVS_Cross-National_Wave_7_csv_v6_0.csv`,
-`GSS2022.dta`, `GSS2024.dta`, and the Eurobarometer annexes as `raw/eurobarometer/<code>_data_annex_en.pdf`.
+`GSS2022.dta`, `GSS2024.dta`, the Eurobarometer annexes as `raw/eurobarometer/<code>_data_annex_en.pdf`, and the GESIS
+files as `raw/gesis_eurobarometer/<study>_v1-0-0.dta`.
 `build/real_shares.py` then recomputes every World Values Survey and General Social Survey percentage in `data/questions.csv` and reports any difference;
 `build/eurobarometer.py` rebuilds every Eurobarometer question, percentage and prompt from the annex PDFs (pypdf 6.20.1);
 `build/ways_of_asking_profiles.py` rebuilds the simulated-respondent profiles into `raw/derived/` (never committed).
